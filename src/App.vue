@@ -1,6 +1,9 @@
 <template>
   <div id="app">
     <div class="app-container">
+      <!-- 离线提示 -->
+      <offline-indicator />
+      
       <!-- 页面内容 -->
       <router-view />
       
@@ -21,6 +24,9 @@
           <div class="tabbar-label">设置</div>
         </router-link>
       </div>
+      
+      <!-- 安装提示 -->
+      <install-prompt />
     </div>
   </div>
 </template>
@@ -28,6 +34,8 @@
 <script setup>
 import { onMounted } from 'vue'
 import { initDB } from './utils/db'
+import OfflineIndicator from './components/OfflineIndicator.vue'
+import InstallPrompt from './components/InstallPrompt.vue'
 
 onMounted(async () => {
   // 初始化数据库
